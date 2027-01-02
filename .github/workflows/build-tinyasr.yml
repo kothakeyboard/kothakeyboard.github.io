@@ -1,1 +1,38 @@
+name: Build tinyasr.dll
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Clone TinyASR (source only)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/dkaraush/tinyasr.git
+          cd tinyasr
+          git sparse-checkout set src include .cargo
+
+      - name: Switch crate-type to cdylib
+        shell: pwsh
+        run: |
+          $p = "tinyasr/Cargo.toml"
+          (Get-Content $p -Raw) -replace 'crate-type\s*=\s*\["rlib",\s*"staticlib"\]', 'crate-type = ["rlib", "cdylib"]' | Set-Content $p -NoNewline
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build tinyasr.dll
+        run: |
+          cd tinyasr
+          cargo build --release --features c-api
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-win-x64
+          path: |
+            tinyasr/target/release/tinyasr.dll
+            tinyasr/include/tinyasr.h
+            tinyasr/include/tinylid.h
+            tinyasr/LICENSE
