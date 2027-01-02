@@ -69,7 +69,7 @@
             padding: 0 20px;
         }
 
-        /* --- Navigation Bar --- */
+/* --- Navigation Bar --- */
         .navbar {
             background-color: var(--dark);
             position: sticky;
@@ -78,13 +78,14 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .nav-container {
+.nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 20px;
-            max-width: 1100px;
+            max-width: 1400px;
             margin: 0 auto;
+            gap: 16px;
         }
 
         .nav-brand {
@@ -95,6 +96,8 @@
             text-decoration: none;
             font-size: 1.4rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .nav-brand img {
@@ -104,7 +107,7 @@
 
         .nav-links {
             display: flex;
-            gap: 18px;
+            gap: 14px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -117,6 +120,7 @@
             font-size: 1.02rem;
             font-weight: 500;
             transition: color 0.3s;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -124,23 +128,26 @@
         }
 
         .nav-btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             background-color: var(--primary);
             color: white !important;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: 6px;
             font-weight: bold;
+            font-size: 1.02rem;
+            white-space: nowrap;
             transition: background 0.3s;
         }
-
         .nav-btn-download:hover {
             background-color: var(--primary-hover);
         }
 
-        @media (max-width: 768px) {
-            .nav-container { flex-direction: column; gap: 15px; }
-            .nav-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+        @media (max-width: 1180px) {
+            .nav-container { flex-direction: column; gap: 12px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
         }
-
         /* Header / Hero Section */
         header {
             background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
